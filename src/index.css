@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 246 247 249;
+  --surface: 255 255 255;
+  --surface-2: 241 243 246;
+  --line: 228 231 236;
+  --ink: 15 23 42;
+  --muted: 100 110 128;
+  --accent: 37 99 235;
+  --accent-soft: 232 239 255;
+  --wash: 37 99 235;
+  --wash-soft: 234 241 255;
+  --dry: 217 119 6;
+  --dry-soft: 255 244 228;
+  --ok: 22 163 74;
+  --ok-soft: 230 247 236;
+  --danger: 220 38 38;
+  --danger-soft: 254 236 236;
+  color-scheme: light;
+}
+
+/* Mode sombre : uniquement si l'étudiant le choisit dans son profil */
+:root[data-theme='dark'] {
+  --bg: 10 12 16;
+  --surface: 20 23 29;
+  --surface-2: 28 32 40;
+  --line: 40 45 55;
+  --ink: 236 239 244;
+  --muted: 150 158 172;
+  --accent: 99 140 255;
+  --accent-soft: 30 40 72;
+  --wash: 99 140 255;
+  --wash-soft: 27 37 66;
+  --dry: 245 166 60;
+  --dry-soft: 56 38 16;
+  --ok: 74 200 120;
+  --ok-soft: 20 48 32;
+  --danger: 248 113 113;
+  --danger-soft: 62 24 24;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-bg text-ink font-sans antialiased; }
+  [dir='rtl'] body, [dir='rtl'] input, [dir='rtl'] button { @apply font-arabic; }
+  input, select { @apply text-ink; }
+}
+
+@layer components {
+  .card { @apply bg-surface border border-line rounded-2xl shadow-card; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 h-11 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-primary { @apply btn bg-accent text-white hover:brightness-110; }
+  .btn-ghost { @apply btn bg-surface2 text-ink hover:bg-line; }
+  .btn-danger { @apply btn bg-danger-soft text-danger hover:brightness-95; }
+  .field { @apply w-full h-12 rounded-xl border border-line bg-surface px-4 text-[15px] outline-none transition focus:border-accent focus:ring-4 focus:ring-accent/15 placeholder:text-muted/70; }
+  .label { @apply block text-sm font-medium text-muted mb-1.5; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+.pb-safe { padding-bottom: env(safe-area-inset-bottom); }
